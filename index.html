@@ -479,3 +479,21 @@ miarkę, termomentr biurkowy)* </strong> </p>
     </div>
   </section>
 </div>
+
+<script>
+(function() {
+    function openAllLinksInNewTab() {
+        document.querySelectorAll('a[href]').forEach(function(link) {
+            link.setAttribute('target', '_blank');
+            link.setAttribute('rel', 'noopener noreferrer');
+        });
+    }
+
+    openAllLinksInNewTab();
+
+    new MutationObserver(openAllLinksInNewTab).observe(
+        document.documentElement,
+        { childList: true, subtree: true }
+    );
+})();
+</script>
